@@ -20,10 +20,17 @@ fun IU(model: MyViewModel) {
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+
+    )
+    {
+        Text(
+            text = "Bienvenido a la Máquina de Café",
+            fontWeight = FontWeight.Bold, //editar, no se porque está mal
+        )
         // llamamos a las funciones que tienen los objetos de la IU
         ActualizaSaldo(nuevoSaldo)
-        Boton(model)
+        BotonEngadir(model)
+        BotonBorrar(model)
     }
 }
 
@@ -35,9 +42,17 @@ fun ActualizaSaldo(saldo: Int) {
 }
 
 @Composable
-fun Boton(model: MyViewModel) {
+fun BotonEngadir(model: MyViewModel) {
     Button(onClick = { model.actualizarSaldo(1) }) {
         Text(text = "Añade 1 €")
     }
 }
+
+@Composable
+fun BotonBorrar(model: MyViewModel) {
+    Button(onClick = { model.actualizarSaldo(-1) }) {
+        Text(text = "Retira 1 €")
+    }
+}
+
 
